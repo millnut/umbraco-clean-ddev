@@ -17,7 +17,7 @@ services:
   # image; the TDS protocol is the same, so Umbraco cannot tell the difference
   sqlserver:
     container_name: ddev-${DDEV_SITENAME}-sqlserver
-    image: mcr.microsoft.com/azure-sql-edge:latest
+    image: mcr.microsoft.com/mssql/azure-sql-db-server:latest
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
