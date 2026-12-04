@@ -28,7 +28,7 @@ The project uses DDEV's `generic` type, so DDEV starts no nginx or PHP-FPM of it
 | Service | Notes |
 |---------|-------|
 | `web` | The stock DDEV web container plus .NET. `web_extra_daemons` in `config.yaml` runs `dotnet watch` under the container's supervisord, so Kestrel gets restart-on-failure for free. Kestrel binds port 80 directly, which is where the DDEV router sends this project's traffic. |
-| `sqlserver` | Azure SQL Edge, used because SQL Server proper publishes no ARM64 image. It speaks the same TDS protocol, so Umbraco cannot tell the difference. |
+| `sqlserver` | Azure SQL DB server (`mcr.microsoft.com/mssql/azure-sql-db-server`), a local container image of Azure SQL Database, used because it runs natively on ARM64 as well as x64. It speaks the same TDS protocol as SQL Server, so Umbraco cannot tell the difference. |
 | `adminer` | Web-based database UI. |
 
 DDEV's router handles TLS termination and forwards plain HTTP to Kestrel, which is why `ASPNETCORE_FORWARDEDHEADERS_ENABLED` is set.
